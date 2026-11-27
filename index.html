@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>متجرك | Matjrk - كل محلات حلب بسوق واحد</title>
+<meta name="description" content="متجرك - سوق حلب الالكتروني، كل المحلات والمنتجات بسوق واحد واطلب من الواتساب">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:sans-serif;background:#fff;padding-bottom:90px;color:#222}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 15px}
+.top b{font-size:19px}.top small{color:#777;display:block;margin-top:2px}
+.logo{font-size:23px;font-weight:900;color:#1a3a8a}.icons{font-size:22px;display:flex;gap:14px}
+.search{margin:0 15px;background:#f2f2f2;border-radius:25px;display:flex;align-items:center;padding:13px;gap:8px}
+.search input{border:0;background:transparent;outline:0;width:100%;font-size:15px;text-align:right}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:13px 15px;scrollbar-width:none}
+.chip{white-space:nowrap;background:#fff7e0;border:1px solid #ffe9a8;padding:9px 15px;border-radius:20px;font-weight:bold;font-size:14px;cursor:pointer}
+.chip.active{background:#f5b800;color:#fff}
+.banner{margin:5px 15px 0;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,#ffeaa7,#ffd700,#fff2cc);display:flex;align-items:center;padding:16px;gap:10px}
+.banner img{width:120px;height:90px;object-fit:cover;border-radius:14px}.banner h2{margin:0;color:#1a3a8a;font-size:22px}.banner p{margin:6px 0;color:#444;font-size:13px;line-height:1.5}.banner button{background:#1a3a8a;color:#fff;border:0;padding:9px 16px;border-radius:20px;margin-top:4px;font-weight:bold}
+h3{padding:0 15px;font-size:19px;margin:20px 0 12px}
+.cats{display:flex;gap:10px;overflow-x:auto;padding:0 15px 5px;scrollbar-width:none}
+.cat{text-align:center;min-width:78px;cursor:pointer}.cat div{width:72px;height:72px;background:#fff3d6;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:32px;margin:auto;box-shadow:0 2px 8px #0001}.cat p{font-size:13px;font-weight:bold;margin:7px 0}
+.head{display:flex;justify-content:space-between;align-items:center;padding:0 15px}.head a{color:#333;text-decoration:none;font-size:14px}
+.shopCards{display:flex;gap:12px;overflow-x:auto;padding:0 15px;scrollbar-width:none}
+.shopCard{min-width:200px;background:#fff;border:1px solid #eee;border-radius:16px;padding:13px}
+.shopCard b{font-size:16px}.shopCard p{color:#777;font-size:13px;margin:5px 0}
+.shopCard .btn{display:block;background:#f5f5f5;text-align:center;padding:8px;border-radius:10px;text-decoration:none;color:#000;font-weight:bold;margin-top:8px}
+.offer{margin:10px 15px;background:#e8f5e9;border-radius:16px;padding:14px;display:flex;justify-content:space-between;align-items:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 15px}
+.card{border:1px solid #eee;border-radius:16px;overflow:hidden;position:relative;background:#fff}
+.card img{width:100%;height:155px;object-fit:cover}.card .p{padding:11px}.price{color:#c00;font-weight:900;font-size:16px}.old{color:#999;text-decoration:line-through;font-size:12px;margin-right:5px}
+.order{display:block;background:#ffd700;text-align:center;padding:10px;border-radius:10px;font-weight:bold;text-decoration:none;color:#000;margin-top:9px}
+.wa{display:block;background:#25D366;color:#fff;text-align:center;padding:10px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:6px}
+.heart{position:absolute;top:8px;left:8px;background:#fff;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px #0002}
+.badge{position:absolute;top:8px;right:8px;background:#ff5722;color:#fff;padding:4px 9px;border-radius:10px;font-size:12px;font-weight:bold}
+.features{display:flex;gap:10px;padding:0 15px}.features div{flex:1;background:#f9f9f9;border-radius:14px;padding:12px;text-align:center;font-size:13px;font-weight:bold}
+.footer{padding:20px 15px;text-align:center;color:#888;font-size:13px;line-height:1.7}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee;z-index:10}
+.bottom a{text-decoration:none;color:#888;text-align:center;font-size:12px;line-height:1.3}.bottom a.active{color:#f5b800;font-weight:bold}
+</style>
+</head>
+<body>
+
+<div class="top">
+<div><b>أهلاً بك 👋</b><small>اكتشف الأفضل دائماً في حلب</small></div>
+<div class="logo">🌿 متجرك</div>
+<div class="icons">♡ 🔔</div>
+</div>
+
+<div class="search">🔍 <input id="search" oninput="filterShops()" placeholder="ابحث عن منتج، متجر أو قسم..."></div>
+
+<div class="chips" id="shopsChips"><div class="chip">جاري تحميل المحلات...</div></div>
+
+<div class="banner">
+<div style="flex:1"><h2>متجرك 🛍️</h2><p>كل محلات حلب بسوق واحد، اطلب دغري من الواتساب بدون وسيط</p><button onclick="document.getElementById('grid').scrollIntoView()">تسوق الآن ↓</button></div>
+<img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400">
+</div>
+
+<h3>التصنيفات</h3>
+<div class="cats">
+<div class="cat" onclick="filterCat('موبايل')"><div>📱</div><p>الموبايلات</p></div>
+<div class="cat" onclick="filterCat('مكياج')"><div>💄</div><p>مكياج</p></div>
+<div class="cat" onclick="filterCat('البسة')"><div>👕</div><p>ألبسة</p></div>
+<div class="cat" onclick="filterCat('عطور')"><div>🌸</div><p>عطور</p></div>
+<div class="cat" onclick="filterCat('اكسسوار')"><div>⌚</div><p>اكسسوارات</p></div>
+<div class="cat" onclick="filterCat('')"><div>🛍️</div><p>الكل</p></div>
+</div>
+
+<div class="features">
+<div>🚚 توصيل سريع<br><small style="font-weight:normal;color:#777">بكل حلب</small></div>
+<div>💬 واتساب مباشر<br><small style="font-weight:normal;color:#777">مع صاحب المحل</small></div>
+<div>✅ محلات موثوقة<br><small style="font-weight:normal;color:#777">مراجعة من الإدارة</small></div>
+</div>
+
+<h3>محلات مميزة 🏪</h3>
+<div class="shopCards" id="shopCards"><p style="padding:0 5px">جاري تحميل المحلات...</p></div>
+
+<div class="offer"><div><b>🔥 عرض اليوم</b><br><small>خصومات من محلات متجرك، اطلب هلا من الواتساب</small></div><a href="https://wa.me/963934845767" style="background:#25D366;color:#fff;padding:9px 14px;border-radius:20px;text-decoration:none;font-weight:bold">اطلب</a></div>
+
+<div class="head"><h3 style="padding:0">أحدث المنتجات</h3><a href="#" onclick="filterCat('');return false">عرض الكل ‹</a></div>
+<div class="grid" id="grid"></div>
+
+<div class="footer">
+<b style="color:#222;font-size:15px">متجرك - Matjrk</b><br>
+سوق حلب الالكتروني، كل المحلات بسوق واحد<br>
+<a href="https://wa.me/963934845767" style="color:#25D366;font-weight:bold;text-decoration:none">💬 تواصل مع إدارة الموقع واتساب</a><br>
+<a href="seller.html" style="color:#1a3a8a;font-weight:bold">عندك محل؟ سجلو مجاناً من هون</a>
+</div>
+
+<div class="bottom">
+<a class="active" href="shop.html">🏠<br>الرئيسية</a>
+<a href="shop.html">🏪<br>المتجر</a>
+<a href="seller.html">➕<br>أضف محلك</a>
+<a href="https://wa.me/963934845767">💬<br>الرسائل</a>
+<a href="admin.html">👤<br>حسابي</a>
+</div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import {getFirestore,collection,getDocs} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+const firebaseConfig={apiKey:"حط_الكونفيغ_تبعك",authDomain:"حطها",projectId:"حطها",storageBucket:"حطها",messagingSenderId:"حطها",appId:"حطها"};
+const app=initializeApp(firebaseConfig); const db=getFirestore(app);
+let allProducts=[], allShops=[];
+async function load(){
+  try{
+    const s=await getDocs(collection(db,"shops")); allShops=[]; s.forEach(d=>allShops.push({id:d.id,...d.data()}));
+    document.getElementById('shopsChips').innerHTML = allShops.length? allShops.map(x=>`<div class="chip" onclick="filterShop('${x.name}')">🏪 ${x.name}</div>`).join('') : '<div class="chip">لا يوجد محلات بعد</div>';
+    document.getElementById('shopCards').innerHTML = allShops.length? allShops.map(x=>`<div class="shopCard"><b>🏪 ${x.name}</b><p>📍 ${x.city||'حلب'} - ${x.desc||'متجر موثوق'}</p><p>📞 ${x.phone||''}</p><a class="btn" onclick="filterShop('${x.name}')">شوف منتجاتو ↓</a><a class="wa" href="https://wa.me/${x.phone||'963934845767'}">💬 واتساب المحل</a></div>`).join('') : '<p>لسا ما في محلات، كن أول واحد</p>';
+    const p=await getDocs(collection(db,"products")); allProducts=[]; p.forEach(d=>allProducts.push(d.data()));
+    show(allProducts);
+  }catch(e){ document.getElementById('grid').innerHTML='<p style="grid-column:1/3;text-align:center">مشكلة بالاتصال، تأكد من الكونفيغ تبع فايربيس</p>'; }
+}
+function show(arr){
+  document.getElementById('grid').innerHTML = arr.length? arr.map(x=>`
+  <div class="card"><span class="badge">جديد</span><span class="heart">♡</span>
+  <img src="${x.image||'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400'}">
+  <div class="p"><small>🏪 ${x.shop||'متجرك'} - ${x.city||''}</small><b style="display:block;margin:4px 0">${x.name}</b><div><span class="old">${x.oldPrice?x.oldPrice+' ل.س':''}</span><span class="price">${x.price} ل.س</span></div>
+  <a class="order" href="https://wa.me/${x.phone||'963934845767'}?text=بدي اطلب ${encodeURIComponent(x.name)}">اطلب الآن ‹</a>
+  <a class="wa" href="https://wa.me/${x.phone||'963934845767'}">💬 واتساب</a></div></div>`).join('') : '<p style="grid-column:1/3;text-align:center">لا يوجد منتجات بعد، سجل محلك واضف منتج</p>';
+}
+window.filterShops=()=>{let q=document.getElementById('search').value.toLowerCase(); show(allProducts.filter(x=>((x.name||'')+(x.shop||'')+(x.cat||'')).toLowerCase().includes(q)))}
+window.filterCat=(c)=>{ show(c? allProducts.filter(x=>(x.cat||'').includes(c)) : allProducts) }
+window.filterShop=(n)=>{ show(allProducts.filter(x=>x.shop==n)); document.getElementById('grid').scrollIntoView(); }
+load();
+</script>
+</body></html>

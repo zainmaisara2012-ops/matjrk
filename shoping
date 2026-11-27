@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>متجرك</title>
+<style>
+*{box-sizing:border-box;font-family:sans-serif;margin:0;padding:0}
+body{background:#f2f5f7}
+.header{background:#0f1e2e;color:white;padding:15px 15px 20px;border-radius:0 0 20px 20px}
+.top{display:flex;align-items:center;justify-content:space-between}
+.top h2{font-size:20px}
+.top p{font-size:13px;color:#ccc;text-align:left}
+.logo{width:60px;height:60px;border-radius:50%;background:#f5a623;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#0f1e2e}
+.btns{display:flex;gap:10px;margin-top:15px}
+.btns a{flex:1;text-align:center;padding:10px;border-radius:10px;background:#1e3a4a;color:white;text-decoration:none;border:1px solid #2a4a5e}
+.search{background:white;margin:15px;padding:12px 15px;border-radius:25px;display:flex;justify-content:space-between;color:#666;box-shadow:0 2px 5px #ddd}
+.cats{display:flex;gap:8px;padding:0 15px;overflow-x:auto}
+.cats button{white-space:nowrap;padding:8px 16px;border-radius:20px;border:1px solid #ddd;background:white;cursor:pointer}
+.cats button.active{background:#0f1e2e;color:white}
+.section{padding:15px;font-weight:bold;font-size:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px 20px}
+.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 2px 6px #ddd}
+.card img{width:100%;height:160px;object-fit:cover}
+.card-body{padding:10px;text-align:center}
+.card-body b{font-size:14px}
+.card-body p{color:#888;font-size:13px;margin-top:4px}
+.card .icon{position:absolute;background:rgba(0,0,0,.6);color:white;padding:4px 8px;border-radius:8px;font-size:12px}
+.imgbox{position:relative}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="top">
+    <div>
+      <h2 id="storeName">متجر زين الالكتروني</h2>
+      <p>حلب</p>
+    </div>
+    <div class="logo">ZAIN<br>SHOP</div>
+  </div>
+  <div class="btns">
+    <a href="#" onclick="share()">مشاركة 🔗</a>
+    <a id="waTop" href="https://wa.me/9639xxxxxxxx" target="_blank">تواصل 💬</a>
+  </div>
+</div>
+
+<div class="search"><span>ابحث عن منتج</span><span>🔍</span></div>
+
+<div class="cats" id="cats">
+  <button class="active" onclick="filterCat('الكل',this)">الكل</button>
+  <button onclick="filterCat('جديدنا',this)">جديدنا</button>
+  <button onclick="filterCat('نسائي',this)">نسائي</button>
+  <button onclick="filterCat('رجالي',this)">رجالي</button>
+  <button onclick="filterCat('إكسسوارات',this)">إكسسوارات</button>
+</div>
+
+<div class="section">جديدنا</div>
+<div class="grid" id="list"></div>
+
+<script>
+let stores = JSON.parse(localStorage.getItem('stores')||'[]');
+// منتجات تجريبية متل الصورة اذا لسا مافي متاجر
+if(stores.length==0){
+  stores=[
+    {name:'متجر زين الالكتروني',prod:'ساعة ذكية',price:'السعر عند الطلب',cat:'جديدنا',img:'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=400'},
+    {name:'متجر زين الالكتروني',prod:'سماعة بلوتوث',price:'السعر عند الطلب',cat:'جديدنا',img:'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400'},
+    {name:'متجر زين الالكتروني',prod:'سماعة بلوتوث m10',price:'السعر عند الطلب',cat:'جديدنا',img:'https://images.unsplash.com/photo-1608156639585-b3a032ef9689?w=400'},
+  ];
+}
+function render(cat='الكل'){
+  let filtered = stores.filter(s=> cat=='الكل' || s.cat==cat || !s.cat);
+  document.getElementById('list').innerHTML = filtered.map(s=>`
+    <div class="card">
+      <div class="imgbox"><span class="icon">↗</span><img src="${s.img||'https://via.placeholder.com/400x300?text=منتج'}"></div>
+      <div class="card-body">
+        <b>${s.prod}</b>
+        <p>${s.price||'السعر عند الطلب'}</p>
+        <a href="https://wa.me/${s.whatsapp||'9639xxxxxxxx'}?text=مرحبا بدي اطلب ${s.prod} من ${s.name}" target="_blank" style="display:block;margin-top:8px;background:#25D366;color:white;padding:8px;border-radius:8px;text-decoration:none">اطلب عالواتساب</a>
+      </div>
+    </div>`).join('');
+}
+function filterCat(c,el){
+  document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active'); render(c);
+}
+function share(){ navigator.share ? navigator.share({title:'متجرك',url:location.href}) : alert('انسخ الرابط: '+location.href); }
+render();
+</script>
+</body>
+</html>

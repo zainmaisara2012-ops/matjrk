@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سجل متجرك - متجرك</title>
+<style>
+body{font-family:sans-serif;text-align:center;padding:20px;background:#f2f5f7}
+h1{color:#0f1e2e}
+input,select{padding:12px;margin:6px;width:90%;max-width:400px;border:1px solid #ddd;border-radius:10px;font-size:16px;background:white}
+label{display:block;margin:10px;font-size:15px}
+#preview{width:150px;height:150px;object-fit:cover;border-radius:12px;display:none;margin:10px auto;border:2px solid #ddd}
+button{padding:12px 30px;background:#0f1e2e;color:white;border:none;border-radius:10px;font-size:17px;margin-top:10px;cursor:pointer}
+.switch{display:flex;align-items:center;justify-content:center;gap:8px;background:white;padding:12px;border-radius:10px;width:90%;max-width:400px;margin:6px auto;border:1px solid #ddd}
+.switch input{width:auto;margin:0}
+.box{background:white;padding:15px;border-radius:12px;max-width:420px;margin:10px auto}
+.trial{background:#e8f5e9;padding:10px;border-radius:10px;margin:10px auto;max-width:420px}
+.pay{background:#fff3e0;padding:15px;border-radius:12px;max-width:420px;margin:10px auto;border:2px solid #ff9800}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<!-- ===== 1. تسجيل دخول التاجر ===== -->
+<div id="loginBox">
+<h1>متجرك - للتجار</h1>
+<p>سجل دخول لتبدا تجربتك المجانية 15 يوم</p>
+<div class="box">
+<input id="sellerName" placeholder="اسمك الكامل"><br>
+<input id="sellerPhone" placeholder="رقم واتسابك - مثال 9639xxxxxxxx"><br>
+<select id="gov">
+<option value="">اختار محافظتك</option>
+<option>حلب</option><option>دمشق</option><option>ريف دمشق</option><option>حمص</option><option>حماة</option><option>اللاذقية</option><option>طرطوس</option><option>إدلب</option><option>دير الزور</option><option>الرقة</option><option>الحسكة</option><option>درعا</option><option>السويداء</option><option>القنيطرة</option>
+</select><br>
+<button onclick="login()">دخول وبدء التجربة المجانية 🎁</button>
+<p style="font-size:13px;color:#666">التجربة مجانية لمدة 15 يوم، وبعدها 5$ شهرياً</p>
+</div>
+</div>
+
+<!-- ===== 2. لو خلصت التجربة - الدفع ===== -->
+<div id="payBox" class="hidden">
+<h1>انتهت تجربتك المجانية</h1>
+<div class="pay">
+<h3>للاستمرار ادفع 5$ فقط</h3>
+<p>حول 5$ على شام كاش:</p>
+<b style="font-size:20px;color:#e65100">رقم شام كاش: 9639xxxxxxxx</b>
+<p>ابعتلي الكود تبع شام كاش، انا بحطو هون بعدين</p>
+<p>بعد التحويل، ارفع صورة وصل التحويل:</p>
+<input type="file" id="payImg" accept="image/*"><br>
+<button onclick="submitPay()" style="background:#ff9800">ارسل الوصل للمراجعة</button>
+<p id="payStatus" style="color:green"></p>
+</div>
+</div>
+
+<!-- ===== 3. لوحة التاجر ===== -->
+<div id="sellerBox" class="hidden">
+<h1>أهلا <span id="showName"></span> 👋</h1>
+<div class="trial" id="trialInfo"></div>
+<p>محافظتك: <b id="showGov"></b></p>
+
+<h3>اعمل متجرك</h3>
+<input id="name" placeholder="اسم المتجر"><br>
+<input id="desc" placeholder="وصف المتجر - مثال: الكترونيات"><br>
+<input id="whatsapp" placeholder="رقم واتساب المتجر"><br>
+<hr>
+<h3>المنتج</h3>
+<label>📷 صورة المنتج</label>
+<input type="file" id="img" accept="image/*" onchange="showImg(event)">
+<img id="preview">
+<input id="prod" placeholder="اسم المنتج - مثال: ساعة ذكية"><br>
+<input id="price" placeholder="السعر - مثال: 50000"><br>
+<div class="switch">

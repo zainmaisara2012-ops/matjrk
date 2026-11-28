@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سجل محلك - متجرك</title>
+<meta name="theme-color" content="#f5b800">
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:sans-serif;background:#fff;padding:15px;padding-bottom:90px;color:#222}
+h2{text-align:center} label{display:block;font-weight:bold;margin:15px 0 7px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;font-size:15px}
+textarea{height:80px}
+.cats{display:flex;flex-wrap:wrap;gap:8px}
+.cats button{border:1px solid #ffe9a8;background:#fff7e0;padding:10px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
+.cats button.active{background:#f5b800;color:#fff}
+.uploadBox{border:2px dashed #f5b800;border-radius:14px;padding:20px;text-align:center;background:#fff7e0;cursor:pointer}
+.uploadBox img{width:100%;max-height:200px;object-fit:cover;border-radius:12px;display:none}
+.uploadBox p{margin:5px 0;color:#777;font-size:13px}
+.check{display:flex;gap:10px;align-items:center;margin:15px 0;font-size:14px}
+.check input{width:20px;height:20px}
+.submit{width:100%;padding:15px;background:#f5b800;border:0;border-radius:14px;font-weight:900;font-size:17px;cursor:pointer}
+.adminTop{display:block;text-align:center;background:#25D366;color:#fff;padding:12px;border-radius:12px;text-decoration:none;font-weight:bold;margin-bottom:10px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee}
+.bottom a{text-decoration:none;color:#888;text-align:center;font-size:12px;flex:1}.bottom a.active{color:#f5b800;font-weight:bold}
+</style>
+</head>
+<body>
+<a class="adminTop" href="https://wa.me/963934845767">💬 تواصل مع الإدارة - 0934845767</a>
+<h2>🏪 سجل محلك - متجرك</h2>
+<p style="text-align:center;color:#777;font-size:14px">15 يوم مجاناً وبعدا اشتراك شهري</p>
+
+<label>اسم المحل *</label>
+<input id="name" placeholder="مثال: محل النور للموبايلات">
+<label>اسم صاحب المحل *</label>
+<input id="owner" placeholder="مثال: محمد">
+<label>رقم واتساب المحل *</label>
+<input id="phone" placeholder="مثال: 0934845767">
+<label>المدينة</label>
+<select id="city"><option>حلب</option><option>دمشق</option><option>حمص</option><option>حماة</option><option>اللاذقية</option><option>طرطوس</option><option>ادلب</option><option>الرقة</option><option>دير الزور</option><option>الحسكة</option></select>
+<label>نوع المحل - اختار قسم *</label>
+<div class="cats" id="cats">
+<button onclick="pickCat(this,'موبايلات')">📱 موبايلات</button>
+<button onclick="pickCat(this,'البسة')">👕 البسة</button>
+<button onclick="pickCat(this,'مكياج')">💄 مكياج</button>
+<button onclick="pickCat(this,'عطور')">🌸 عطور</button>
+<button onclick="pickCat(this,'ساعات واكسسوارات')">⌚ ساعات واكسسوارات</button>
+<button onclick="pickCat(this,'أحذية')">👟 أحذية</button>
+<button onclick="pickCat(this,'اكل وحلويات')">🍔 اكل وحلويات</button>
+<button onclick="pickCat(this,'اثاث')">🛋️ اثاث</button>
+<button onclick="pickCat(this,'أطفال وألعاب')">🧸 أطفال وألعاب</button>
+<button onclick="pickCat(this,'أخرى')">🛍️ أخرى</button>
+</div>
+<label>وصف المحل</label>
+<textarea id="desc" placeholder="احكي شوي عن محلك وشو بتبيع..."></textarea>
+
+<label>صورة المحل - ارفع من موبايلك</label>
+<div class="uploadBox" onclick="document.getElementById('imgFile').click()">
+<img id="preview">
+<p id="uploadText">📷 اضغط هون واختار صورة من موبايلك</p>
+<p>الصورة بتنرفع مباشرة، مو رابط</p>
+</div>
+<input type="file" id="imgFile" accept="image/*" style="display:none" onchange="readImage(this)">
+
+<div class="check"><input type="checkbox" id="agree"><span>أوافق انو أول 15 يوم مجاناً وبعدا اشتراك شهري</span></div>
+<button class="submit" onclick="saveShop()">✅ سجل محلي - 15 يوم مجاناً</button>
+<p style="text-align:center;color:#888;font-size:13px;line-height:1.7">بعد ما تسجل، رح يوصلك تأكيد من إدارة متجرك خلال 24 ساعة<br>وأول 15 يوم مجاناً بالكامل، بدون أي دفع</p>
+
+<div class="bottom">
+<a href="index.html">🏠<br>الرئيسية</a>
+<a class="active" href="seller.html">➕<br>أضف محلك</a>
+</div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import {getFirestore,collection,addDoc} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyD6C2vB4XvGzQpK1vYqLxZ9mN0oPqRsTuV",authDomain:"matjrk-123.firebaseapp.com",projectId:"matjrk-123",storageBucket:"matjrk-123.appspot.com",messagingSenderId:"123456789",appId:"1:123456789:web:abc123"};
+const app=initializeApp(firebaseConfig); const db=getFirestore(app);
+let pickedCat='', imageBase64='';
+window.pickCat=(btn,cat)=>{ document.querySelectorAll('#cats button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); pickedCat=cat; }
+window.readImage=(input)=>{
+  let file=input.files[0]; if(!file) return;
+  let reader=new FileReader();
+  reader.onload=(e)=>{ imageBase64=e.target.result; let p=document.getElementById('preview'); p.src=imageBase64; p.style.display='block'; document.getElementById('uploadText').innerText='✅ تم اختيار الصورة'; }
+  reader.readAsDataURL(file);
+}
+window.saveShop=async ()=>{
+  let name=document.getElementById('name').value.trim();
+  let owner=document.getElementById('owner').value.trim();
+  let phone=document.getElementById('phone').value.trim();
+  let city=document.getElementById('city').value;
+  let desc=document.getElementById('desc').value.trim();
+  if(!name||!owner||!phone){ alert('عبي اسم المحل واسمك ورقمك'); return; }
+  if(!pickedCat){ alert('اختار نوع المحل'); return; }
+  if(!document.getElementById('agree').checked){ alert('وافق على الشروط أولاً'); return; }
+  try{
+    await addDoc(collection(db,"shops"),{name,owner,phone,city,cat:pickedCat,desc,image:imageBase64,createdAt:new Date(),status:'pending'});
+    alert('تم تسجيل محلك بنجاح ✅\nرح يوصلك تأكيد على الواتساب خلال 24 ساعة');
+    window.location.href='index.html';
+  }catch(e){ alert('صار خطأ، تأكد من النت وحاول مرة تانية'); }
+}
+</script>
+</body>
+</html>

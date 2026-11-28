@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>متجرك</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:sans-serif;background:#f9f9f9;padding-bottom:80px;color:#222}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 15px;background:#fff;box-shadow:0 2px 10px #0001;position:sticky;top:0;z-index:50}
+.top b{font-size:18px}.top small{color:#888;display:block;font-size:12px}
+.logo{font-size:23px;font-weight:900;color:#0a2540}.logo span{color:#f5b800}
+.adminBtn{background:#25D366;color:#fff;padding:10px 13px;border-radius:20px;font-weight:900;font-size:13px;text-decoration:none}
+.search{margin:15px;background:#fff;border:1px solid #eee;border-radius:25px;display:flex;align-items:center;padding:14px;gap:8px}.search input{border:0;outline:0;width:100%;font-size:15px;text-align:right}
+h3{padding:0 15px;font-size:19px;margin:22px 0 12px}
+.catsGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 15px}
+.catCard{background:#fff;border:1px solid #eee;border-radius:18px;padding:14px;text-align:center;cursor:pointer}.catCard .emoji{font-size:36px}.catCard b{display:block;margin:7px 0 2px}.catCard small{color:#888;font-size:12px}
+.catCard .waBtn{display:block;background:#25D366;color:#fff;padding:8px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:13px;margin-top:9px}
+.shopCards{display:flex;gap:12px;overflow-x:auto;padding:0 15px}
+.shopCard{min-width:245px;background:#fff;border:1px solid #eee;border-radius:18px;overflow:hidden}
+.shopCard img{width:100%;height:125px;object-fit:cover}.shopCard .inner{padding:12px}.shopCard b{font-size:16px}.shopCard p{color:#777;font-size:13px;margin:5px 0}
+.shopCard .btn{display:block;background:#0a2540;color:#fff;text-align:center;padding:9px;border-radius:12px;text-decoration:none;font-weight:bold;margin-top:8px}
+.shopCard .wa{display:block;background:#25D366;color:#fff;text-align:center;padding:9px;border-radius:12px;text-decoration:none;font-weight:bold;margin-top:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 15px}
+.card{border:1px solid #eee;border-radius:18px;overflow:hidden;background:#fff}.card img{width:100%;height:155px;object-fit:cover}.card .p{padding:11px}.price{color:#c00;font-weight:900}
+.order{display:block;background:#f5b800;text-align:center;padding:10px;border-radius:12px;font-weight:900;text-decoration:none;color:#0a2540;margin-top:9px}
+.wa{display:block;background:#25D366;color:#fff;text-align:center;padding:10px;border-radius:12px;text-decoration:none;font-weight:bold;margin-top:6px}
+.backBtn{display:none;margin:0 15px;background:#0a2540;color:#fff;border:0;padding:11px;border-radius:12px;font-weight:bold;width:calc(100% - 30px)}
+.footer{padding:20px 15px;text-align:center;color:#888;font-size:13px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="top"><div><b>أهلاً بك 👋</b><small>اكتشف الأفضل دائماً في حلب</small></div><div class="logo">متجرك<span> ✦</span></div><a class="adminBtn" href="https://wa.me/963934845767">💬 الإدارة</a></div>
+<div class="search">🔍 <input id="search" oninput="filterShops()" placeholder="ابحث عن منتج، متجر أو صنف..."></div>
+<h3>الأصناف ✦</h3><div class="catsGrid" id="catsGrid"></div>
+<h3>المتاجر ✦</h3><div class="shopCards" id="shopCards"></div>
+<button class="backBtn" id="backBtn" onclick="showAll()">← رجوع لكل المتاجر والأصناف</button>
+<h3>أحدث المنتجات</h3>
+<div class="grid" id="grid"></div>
+<div class="footer"><b style="color:#222">متجرك - Matjrk ✦</b><br>سوق حلب الالكتروني<br><a href="https://wa.me/963934845767" style="color:#25D366;font-weight:bold;text-decoration:none">💬 تواصل مع إدارة الموقع واتساب</a><br><br><a href="seller.html" style="color:#0a2540;font-weight:bold">🏪 أنا تاجر - سجل محلي هون</a></div>
+<script>
+let allShops = JSON.parse(localStorage.getItem('matjrk_shops') || '[]');
+let allProducts = JSON.parse(localStorage.getItem('matjrk_products') || '[]');
+if(allShops.length===0){
+  allShops=[
+    {name:'محل النور',owner:'محمد',phone:'963934845767',city:'حلب',cat:'موبايلات',desc:'أفضل أسعار الموبايلات بحلب',image:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400'},
+    {name:'متجر الجمال',owner:'أحمد',phone:'963934845767',city:'حلب',cat:'مكياج',desc:'مكياج أصلي 100%',image:'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400'},
+    {name:'أناقة',owner:'علي',phone:'963934845767',city:'حلب',cat:'البسة',desc:'البسة شبابية وبناتية',image:'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400'}
+  ];
+  allProducts=[
+    {name:'جوال سامسونج',price:'500000',cat:'موبايلات',shop:'محل النور',phone:'963934845767',image:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400'},
+    {name:'روج أحمر',price:'75000',cat:'مكياج',shop:'متجر الجمال',phone:'963934845767',image:'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400'},
+    {name:'تيشيرت أبيض',price:'120000',cat:'البسة',shop:'أناقة',phone:'963934845767',image:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400'}
+  ];
+}
+function catEmoji(cat){ cat=(cat||'').toLowerCase(); if(cat.includes('موبايل')) return '📱'; if(cat.includes('مكياج')) return '💄'; if(cat.includes('البسة')) return '👕'; if(cat.includes('عطر')) return '🌸'; if(cat.includes('ساعة')) return '⌚'; return '🛍️'; }
+function renderCats(){ let map={}; allShops.forEach(s=>{ if(s.cat) map[s.cat]={phone:s.phone,shop:s.name}; }); allProducts.forEach(p=>{ if(p.cat && !map[p.cat]) map[p.cat]={phone:p.phone,shop:p.shop}; }); document.getElementById('catsGrid').innerHTML=Object.keys(map).map(c=>{ let info=map[c]; return '<div class="catCard" onclick="filterCat(\''+c+'\')"><div class="emoji">'+catEmoji(c)+'</div><b>'+c+'</b><small>🏪 '+(info.shop||'')+'</small><a class="waBtn" href="https://wa.me/'+(info.phone||'963934845767')+'?text='+encodeURIComponent('مرحبا بدي اسأل عن صنف: '+c)+'" onclick="event.stopPropagation()">💬 واتساب</a></div>'; }).join(''); }
+function renderShops(){ document.getElementById('shopCards').innerHTML = allShops.map(x=>'<div class="shopCard" onclick="openShop(\''+x.name+'\')">'+(x.image?'<img src="'+x.image+'">':'')+'<div class="inner"><b>🏪 '+x.name+'</b><p>📍 '+(x.city||'حلب')+' - '+(x.desc||'')+'</p><a class="btn" onclick="event.stopPropagation();openShop(\''+x.name+'\')">شوف منتجاتو ↓</a><a class="wa" href="https://wa.me/'+(x.phone||'963934845767')+'">💬 واتساب المحل</a></div></div>').join(''); }
+function show(arr){ document.getElementById('grid').innerHTML = arr.map(x=>'<div class="card"><img src="'+(x.image||'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400')+'"><div class="p"><small>🏪 '+(x.shop||'متجرك')+' • '+(x.cat||'')+'</small><b style="display:block;margin:4px 0">'+x.name+'</b><div class="price">'+x.price+' ل.س</div><a class="order" href="javascript:void(0)" onclick="askOrder(\''+x.name+'\',\''+(x.phone||'963934845767')+'\')">اطلب الآن ‹</a><a class="wa" href="https://wa.me/'+(x.phone||'963934845767')+'">💬 واتساب</a></div></div>').join('') || '<p style="grid-column:1/3;text-align:center">لا يوجد منتجات</p>'; }
+function openShop(name){ renderShops(); show(allProducts.filter(x=>x.shop==name)); document.getElementById('backBtn').style.display='block'; document.getElementById('grid').scrollIntoView(); }
+function showAll(){ document.getElementById('backBtn').style.display='none'; show(allProducts); }
+function filterShops(){ let q=document.getElementById('search').value.toLowerCase(); show(allProducts.filter(x=>((x.name||'')+(x.shop||'')+(x.cat||'')).toLowerCase().includes(q))); }
+function filterCat(c){ show(allProducts.filter(x=>(x.cat||'').trim()==c)); document.getElementById('grid').scrollIntoView(); }
+function askOrder(prodName, shopPhone){ window.open('https://wa.me/'+shopPhone+'?text='+encodeURIComponent('مرحبا من تطبيق متجرك\nبدي اطلب: '+prodName),'_blank'); }
+renderCats(); renderShops(); show(allProducts);
+</script>
+</body>
+</html>

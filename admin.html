@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>لوحة الإدارة - متجرك</title>
+<style>body{font-family:sans-serif;padding:15px;background:#f9f9f9} .head{background:#0a2540;color:#fff;padding:20px;border-radius:20px;text-align:center} .head h2{margin:0;color:#f5b800} .card{border:1px solid #eee;border-radius:16px;padding:13px;margin-top:12px;background:#fff} .card img{width:100%;height:140px;object-fit:cover;border-radius:10px} button{padding:10px 14px;border:0;border-radius:10px;font-weight:bold;cursor:pointer;margin-left:5px} .ok{background:#25D366;color:#fff} .no{background:#ff4444;color:#fff} .link{display:block;text-align:center;margin-top:15px;background:#0a2540;color:#f5b800;padding:12px;border-radius:12px;text-decoration:none;font-weight:bold}</style>
+</head>
+<body>
+<div class="head"><h2>متجرك ✦ | لوحة الإدارة</h2><p>مين سجل محلات عندك</p></div>
+<div id="list" style="margin-top:15px"></div>
+<a class="link" href="index.html">👀 شوف المتجر متل الزبون</a>
+<script>
+function render(){
+  let shops=JSON.parse(localStorage.getItem('matjrk_shops')||'[]');
+  let html='';
+  for(let i=0;i<shops.length;i++){ let x=shops[i]; html+='<div class="card">'+(x.image?'<img src="'+x.image+'">':'')+'<b>🏪 '+x.name+'</b><br>👤 صاحب المحل: '+x.owner+'<br>📱 رقم: <a href="https://wa.me/'+x.phone+'">'+x.phone+'</a><br>📍 '+x.city+' - صنفو: '+x.cat+'<br>📝 '+(x.desc||'')+'<br><br><button class="no" onclick="reject('+i+')">❌ حذف</button></div>'; }
+  document.getElementById('list').innerHTML=html||'<p>ما في محلات بعد</p>';
+}
+function reject(i){ if(!confirm('تحذف هاد المحل؟')) return; let s=JSON.parse(localStorage.getItem('matjrk_shops')||'[]'); s.splice(i,1); localStorage.setItem('matjrk_shops',JSON.stringify(s)); render(); }
+render();
+</script>
+</body>
+</html>

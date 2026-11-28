@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>لوحة الإدارة - متجرك</title>
+<style>body{font-family:sans-serif;padding:15px} .card{border:1px solid #eee;border-radius:14px;padding:13px;margin-top:12px} .card img{width:100%;height:140px;object-fit:cover;border-radius:10px} button{padding:10px 14px;border:0;border-radius:10px;font-weight:bold;cursor:pointer;margin-left:5px} .ok{background:#25D366;color:#fff} .no{background:#ff4444;color:#fff}</style>
+</head>
+<body>
+<h2>🛠️ لوحة الإدارة - المحلات يلي سجلت</h2>
+<p>بس انت بتفتح هاد الرابط: <b>matjrk/admin.html</b></p>
+<div id="list">جاري التحميل...</div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import {getFirestore,collection,onSnapshot,doc,updateDoc,deleteDoc} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyD6C2vB4XvGzQpK1vYqLxZ9mN0oPqRsTuV",authDomain:"matjrk-123.firebaseapp.com",projectId:"matjrk-123",storageBucket:"matjrk-123.appspot.com",messagingSenderId:"123456789",appId:"1:123456789:web:abc123"};
+const app=initializeApp(firebaseConfig); const db=getFirestore(app);
+onSnapshot(collection(db,"shops"),(s)=>{
+  let html=''; s.forEach(d=>{ let x=d.data(); html+=`<div class="card">${x.image?`<img src="${x.image}">`:''}<b>🏪 ${x.name}</b><br>👤 صاحب المحل: ${x.owner}<br>📱 رقم: <a href="https://wa.me/${x.phone}">${x.phone}</a><br>📍 ${x.city} - ${x.cat}<br>📝 ${x.desc||''}<br>📌 الحالة: ${x.status||'pending'}<br><br><button class="ok" onclick="approve('${d.id}')">✅ قبول</button><button class="no" onclick="reject('${d.id}')">❌ رفض / حذف</button></div>`; });
+  document.getElementById('list').innerHTML=html||'ما في محلات بعد';
+});
+window.approve=async(id)=>{ await updateDoc(doc(db,"shops",id),{status:'approved'}); alert('تم القبول ✅'); }
+window.reject=async(id)=>{ if(confirm('تحذف هاد المحل؟')) await deleteDoc(doc(db,"shops",id)); }
+</script>
+</body>
+</html>
